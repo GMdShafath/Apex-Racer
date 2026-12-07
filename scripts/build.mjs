@@ -17,7 +17,7 @@ if (!useCdn) {
   rmSync(join(www, 'lib'), { recursive: true, force: true });
   mkdirSync(join(lib, 'build'), { recursive: true });
   cpSync(join(threeDir, 'build', 'three.module.js'), join(lib, 'build', 'three.module.js'));
-  for (const d of ['postprocessing', 'shaders', 'objects', 'utils', 'math']) {
+  for (const d of ['postprocessing', 'shaders', 'objects', 'utils', 'math', 'loaders']) {
     cpSync(join(threeDir, 'examples', 'jsm', d), join(lib, 'examples', 'jsm', d), { recursive: true });
   }
   game = game
@@ -40,5 +40,10 @@ ${game}
 </html>
 `;
 mkdirSync(www, { recursive: true });
+// loading-screen logo art and the rider model
+for (const d of ['img', 'models']) {
+  const src = join(root, d);
+  if (existsSync(src)) { rmSync(join(www, d), { recursive: true, force: true }); cpSync(src, join(www, d), { recursive: true }); }
+}
 writeFileSync(join(www, 'index.html'), html);
 console.log(`www/index.html written (${useCdn ? 'three.js from CDN' : 'three.js bundled locally'})`);

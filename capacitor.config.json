@@ -3,7 +3,7 @@
   "appName": "Apex Rider",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#0b0e13",
+    "backgroundColor": "#141a3a",
     "webContentsDebuggingEnabled": false
   }
 }
